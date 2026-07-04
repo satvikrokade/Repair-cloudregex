@@ -1,0 +1,42 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = "../build"
+subprojects {
+    def subprojectBuildDir = "${rootProject.buildDir}/${project.name}"
+    if (project.projectDir.path.take(2).equalsIgnoreCase(file(subprojectBuildDir).path.take(2))) {
+        project.buildDir = subprojectBuildDir
+    }
+}
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+subprojects {
+    def configureNamespace = { proj ->
+        if (proj.hasProperty('android')) {
+            proj.android {
+                if (namespace == null) {
+                    namespace proj.group
+                }
+            }
+        }
+    }
+
+    if (project.state.executed) {
+        configureNamespace(project)
+    } else {
+        project.afterEvaluate {
+            configureNamespace(project)
+        }
+    }
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
+

@@ -1,0 +1,35 @@
+{
+    "name": "Repair CloudRegex",
+    "short_name": "CloudRegex",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#081122",
+    "theme_color": "#0EA5E9",
+    "description": "Repair CloudRegex Admin Dashboard - Manage repairs, employees and billing.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
