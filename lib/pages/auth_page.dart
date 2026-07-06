@@ -140,7 +140,7 @@ class _AuthPageState extends State<AuthPage> with SingleTickerProviderStateMixin
 
               // Top right gear/settings button
               Positioned(
-                top: 24,
+                top: MediaQuery.of(context).padding.top + 16,
                 right: 24,
                 child: GestureDetector(
                   onTap: () {

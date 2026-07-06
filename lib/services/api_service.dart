@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/models.dart';
 
 class ApiService {
-  static const String baseUrl = 'http://localhost:3000/api';
+  static const String baseUrl = 'https://repair.cloudregex.com/api';
   
   // Status notifier to let UI know if backend is reachable
   static final ValueNotifier<bool> isOnline = ValueNotifier<bool>(true);
@@ -52,14 +52,14 @@ class ApiService {
   }
 
   // ── Authentication ────────────────────────────────────────────────────────
-  static Future<bool> login(String mobileNumber, String password) async {
+  static Future<bool> login(String username, String password) async {
     try {
       final url = Uri.parse('$baseUrl/auth/login');
       final response = await _wrapRequest(() => http.post(
         url,
         headers: _headers(),
         body: json.encode({
-          'mobile_number': mobileNumber,
+          'username': username,
           'password': password,
         }),
       ));
@@ -69,7 +69,7 @@ class ApiService {
         _token = body['token'] ?? body['data']?['token'];
         _currentUser = body['user'] ?? body['data']?['user'] ?? {
           'name': 'Admin User',
-          'mobile_number': mobileNumber,
+          'mobile_number': username,
           'email': 'admin@admin.com',
         };
 
@@ -81,11 +81,11 @@ class ApiService {
       return false;
     } catch (_) {
       // In offline/mock mode, allow login with any valid dummy details
-      if (mobileNumber.length >= 10 && password.isNotEmpty) {
+      if (username.length >= 4 && password.isNotEmpty) {
         _token = "offline_token_mock";
         _currentUser = {
           'name': 'Offline Admin',
-          'mobile_number': mobileNumber,
+          'mobile_number': username,
           'email': 'offline@admin.com',
         };
         final prefs = await SharedPreferences.getInstance();
@@ -165,6 +165,9 @@ class ApiService {
         final List list = data is List ? data : (data['data'] ?? []);
         final parsed = list.map((item) => Repair.fromJson(item)).toList();
         
+        AppData.allRepairs.clear();
+        AppData.allRepairs.addAll(parsed);
+
         // Cache to shared preferences
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString('cached_repairs', json.encode(list));
@@ -178,7 +181,10 @@ class ApiService {
     final cached = prefs.getString('cached_repairs');
     if (cached != null) {
       final List list = json.decode(cached);
-      return list.map((item) => Repair.fromJson(item)).toList();
+      final parsed = list.map((item) => Repair.fromJson(item)).toList();
+      AppData.allRepairs.clear();
+      AppData.allRepairs.addAll(parsed);
+      return parsed;
     }
     return List.from(AppData.allRepairs);
   }
@@ -234,6 +240,9 @@ class ApiService {
         final List list = data is List ? data : (data['data'] ?? []);
         final parsed = list.map((item) => AppEmployee.fromJson(item)).toList();
         
+        AppStore.employees.clear();
+        AppStore.employees.addAll(parsed);
+
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString('cached_employees', json.encode(list));
         
@@ -246,7 +255,10 @@ class ApiService {
     final cached = prefs.getString('cached_employees');
     if (cached != null) {
       final List list = json.decode(cached);
-      return list.map((item) => AppEmployee.fromJson(item)).toList();
+      final parsed = list.map((item) => AppEmployee.fromJson(item)).toList();
+      AppStore.employees.clear();
+      AppStore.employees.addAll(parsed);
+      return parsed;
     }
     return List.from(AppStore.employees);
   }

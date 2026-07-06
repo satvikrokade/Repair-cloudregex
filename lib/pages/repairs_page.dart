@@ -4,6 +4,7 @@ import 'package:flutter_typeahead/flutter_typeahead.dart';
 import '../core/theme.dart';
 import '../models/models.dart';
 import '../widgets/repair_card.dart';
+import '../services/api_service.dart';
 
 class RepairsPage extends StatefulWidget {
   const RepairsPage({super.key});
@@ -22,12 +23,25 @@ class _RepairsPageState extends State<RepairsPage> {
   String _fuelType = 'All Fuel Types';
   DateTime? _startDate;
   DateTime? _endDate;
-  late List<Repair> _repairs;
+  late List<Repair> _repairs = [];
+  bool _isLoading = false;
 
   @override
   void initState() {
     super.initState();
     _repairs = List.from(AppData.allRepairs);
+    _loadRepairs();
+  }
+
+  Future<void> _loadRepairs() async {
+    setState(() => _isLoading = true);
+    try {
+      final list = await ApiService.getRepairs();
+      setState(() {
+        _repairs = list;
+      });
+    } catch (_) {}
+    setState(() => _isLoading = false);
   }
 
   @override
@@ -105,14 +119,51 @@ class _RepairsPageState extends State<RepairsPage> {
   List<String> get _employees => ['All Employees', ...{...AppData.allRepairs.map((r) => r.assignedTo)}];
   List<String> get _customers => ['All Customers', ...{...AppData.allRepairs.map((r) => r.customer)}];
 
-  void _delete(String id) {
-    setState(() {
-      _repairs.removeWhere((r) => r.id == id);
-      AppData.allRepairs.removeWhere((r) => r.id == id);
-    });
+  void _snack(String msg) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(msg),
+        backgroundColor: AppColors.cardBackground,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+          side: BorderSide(color: AppColors.border),
+        ),
+        duration: const Duration(seconds: 2),
+      ),
+    );
   }
 
-  void _showCreate() => showDialog(context: context, builder: (_) => _CreateDialog(onCreated: (r) => setState(() { _repairs.insert(0, r); AppData.allRepairs.insert(0, r); })));
+  void _delete(String id) async {
+    final success = await ApiService.deleteRepair(id);
+    if (success) {
+      setState(() {
+        _repairs.removeWhere((r) => r.id == id);
+        AppData.allRepairs.removeWhere((r) => r.id == id);
+      });
+      _snack('Repair deleted successfully');
+    } else {
+      _snack('Failed to delete repair');
+    }
+  }
+
+  void _showCreate() => showDialog(
+        context: context,
+        builder: (_) => _CreateDialog(
+          onCreated: (r) async {
+            final created = await ApiService.createRepair(r);
+            if (created != null) {
+              setState(() {
+                _repairs.insert(0, created);
+                AppData.allRepairs.insert(0, created);
+              });
+              _snack('Repair created successfully');
+            } else {
+              _snack('Failed to create repair');
+            }
+          },
+        ),
+      );
 
   void _showFilterSheet() {
     showModalBottomSheet(

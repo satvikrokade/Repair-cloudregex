@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import '../core/theme.dart';
 import '../models/models.dart';
+import '../services/api_service.dart';
 
 class EmployeesPage extends StatefulWidget {
   const EmployeesPage({super.key});
@@ -13,9 +14,25 @@ class EmployeesPage extends StatefulWidget {
 class _EmployeesPageState extends State<EmployeesPage> {
   final _searchController = TextEditingController();
   String _selectedFilter = 'All';
+  bool _isLoading = false;
 
   // Use the shared store — no local copy
   List<AppEmployee> get _employees => AppStore.employees;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadEmployees();
+  }
+
+  Future<void> _loadEmployees() async {
+    setState(() => _isLoading = true);
+    try {
+      await ApiService.getEmployees();
+      setState(() {});
+    } catch (_) {}
+    setState(() => _isLoading = false);
+  }
 
   void _snack(String msg) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(msg),
@@ -26,6 +43,22 @@ class _EmployeesPageState extends State<EmployeesPage> {
             side: BorderSide(color: AppColors.border)),
         duration: const Duration(seconds: 2),
       ));
+
+  void _deleteEmployee(String name, int index) async {
+    final success = await ApiService.deleteEmployee(name);
+    if (success) {
+      setState(() {
+        AppStore.employees.removeAt(index);
+        AppStore.addLog(
+          action: 'EMPLOYEE_DELETE',
+          details: "Deleted employee '$name'.",
+        );
+      });
+      _snack('Employee deleted successfully!');
+    } else {
+      _snack('Failed to delete employee');
+    }
+  }
 
   void _showEmployeeForm({AppEmployee? employee, int? index}) {
     final nameCtrl = TextEditingController(text: employee?.name ?? '');
@@ -115,7 +148,7 @@ class _EmployeesPageState extends State<EmployeesPage> {
                 child: Text('Cancel',
                     style: TextStyle(color: AppColors.textSecondary))),
             ElevatedButton(
-              onPressed: () {
+              onPressed: () async {
                 if (nameCtrl.text.isEmpty || emailCtrl.text.isEmpty) {
                   _snack('Name and Email are required');
                   return;
@@ -129,23 +162,35 @@ class _EmployeesPageState extends State<EmployeesPage> {
                   isActive: isActive,
                 );
 
-                setState(() {
-                  if (employee == null) {
-                    AppStore.employees.add(newEmp);
-                    AppStore.addLog(
-                      action: 'EMPLOYEE_CREATE',
-                      details: "Created new employee '${newEmp.name}'.",
-                    );
+                if (employee == null) {
+                  final created = await ApiService.createEmployee(newEmp);
+                  if (created != null) {
+                    setState(() {
+                      AppStore.employees.add(created);
+                      AppStore.addLog(
+                        action: 'EMPLOYEE_CREATE',
+                        details: "Created new employee '${created.name}'.",
+                      );
+                    });
                     _snack('Employee created successfully!');
-                  } else if (index != null) {
-                    AppStore.employees[index] = newEmp;
-                    AppStore.addLog(
-                      action: 'EMPLOYEE_UPDATE',
-                      details: "Updated employee '${newEmp.name}'.",
-                    );
-                    _snack('Employee updated successfully!');
+                  } else {
+                    _snack('Failed to create employee');
                   }
-                });
+                } else if (index != null) {
+                  final updated = await ApiService.updateEmployee(employee.name, newEmp);
+                  if (updated != null) {
+                    setState(() {
+                      AppStore.employees[index] = updated;
+                      AppStore.addLog(
+                        action: 'EMPLOYEE_UPDATE',
+                        details: "Updated employee '${updated.name}'.",
+                      );
+                    });
+                    _snack('Employee updated successfully!');
+                  } else {
+                    _snack('Failed to update employee');
+                  }
+                }
                 Navigator.pop(ctx);
               },
               child: Text(employee == null ? 'Create' : 'Save'),
@@ -572,6 +617,56 @@ class _EmployeesPageState extends State<EmployeesPage> {
                                               alignment: Alignment.center,
                                               child: Icon(LucideIcons.pencil,
                                                   size: 11, color: AppColors.textSecondary),
+                                            ),
+                                          ),
+                                          const SizedBox(width: 8),
+                                          GestureDetector(
+                                            onTap: () {
+                                              showDialog(
+                                                context: context,
+                                                builder: (ctx) => AlertDialog(
+                                                  backgroundColor: AppColors.cardBackground,
+                                                  shape: RoundedRectangleBorder(
+                                                    borderRadius: BorderRadius.circular(12),
+                                                    side: BorderSide(color: AppColors.border),
+                                                  ),
+                                                  title: Text('Delete Employee',
+                                                      style: TextStyle(
+                                                          color: AppColors.textPrimary,
+                                                          fontWeight: FontWeight.bold)),
+                                                  content: Text('Are you sure you want to delete ${e.name}?',
+                                                      style: TextStyle(
+                                                          color: AppColors.textSecondary)),
+                                                  actions: [
+                                                    TextButton(
+                                                      onPressed: () => Navigator.pop(ctx),
+                                                      child: Text('Cancel',
+                                                          style: TextStyle(color: AppColors.textSecondary)),
+                                                    ),
+                                                    ElevatedButton(
+                                                      onPressed: () {
+                                                        Navigator.pop(ctx);
+                                                        _deleteEmployee(e.name, origIndex);
+                                                      },
+                                                      style: ElevatedButton.styleFrom(
+                                                          backgroundColor: AppColors.red),
+                                                      child: const Text('Delete'),
+                                                    ),
+                                                  ],
+                                                ),
+                                              );
+                                            },
+                                            child: Container(
+                                              width: 24,
+                                              height: 24,
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                border: Border.all(
+                                                    color: AppColors.border),
+                                              ),
+                                              alignment: Alignment.center,
+                                              child: Icon(LucideIcons.trash2,
+                                                  size: 11, color: AppColors.red),
                                             ),
                                           ),
                                         ],

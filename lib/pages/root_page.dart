@@ -2,7 +2,9 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:go_router/go_router.dart';
 import '../core/theme.dart';
+import '../services/api_service.dart';
 import '../models/models.dart';
 import 'dashboard_page.dart';
 import 'repairs_page.dart';
@@ -449,7 +451,17 @@ class _LogoutBtnState extends State<_LogoutBtn> {
             content: Text('Are you sure you want to logout?', style: TextStyle(color: AppColors.textSecondary)),
             actions: [
               TextButton(onPressed: () => Navigator.pop(ctx), child: Text('Cancel', style: TextStyle(color: AppColors.textSecondary))),
-              ElevatedButton(onPressed: () => Navigator.pop(ctx), style: ElevatedButton.styleFrom(backgroundColor: AppColors.red), child: const Text('Logout')),
+              ElevatedButton(
+                onPressed: () async {
+                  Navigator.pop(ctx);
+                  await ApiService.logout();
+                  if (context.mounted) {
+                    context.go('/login');
+                  }
+                },
+                style: ElevatedButton.styleFrom(backgroundColor: AppColors.red),
+                child: const Text('Logout'),
+              ),
             ],
           ),
         ),

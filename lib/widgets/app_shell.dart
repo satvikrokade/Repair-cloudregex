@@ -581,7 +581,16 @@ class _LogoutBtnState extends State<_LogoutBtn> {
             content: Text('Are you sure you want to logout?', style: TextStyle(color: AppColors.textSecondary, fontSize: 15)),
             actions: [
               TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-              TextButton(onPressed: () { /* Add Auth Logout Logic */ }, child: Text('Logout', style: TextStyle(color: AppColors.red))),
+              TextButton(
+                onPressed: () async {
+                  Navigator.pop(ctx);
+                  await ApiService.logout();
+                  if (context.mounted) {
+                    context.go('/login');
+                  }
+                },
+                child: Text('Logout', style: TextStyle(color: AppColors.red)),
+              ),
             ],
           ),
         ),

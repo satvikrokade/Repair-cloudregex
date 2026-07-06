@@ -1,0 +1,2848 @@
+{
+  "info": {
+    "_postman_id": "b3e9225b-546e-4cee-b4d4-6b98a7fa84db",
+    "name": "RepairSystem",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52289157",
+    "_collection_link": "https://go.postman.co/collection/52289157-b3e9225b-546e-4cee-b4d4-6b98a7fa84db?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Authentication APIs",
+      "item": [
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"rahul_emp\",\r\n  \"password\": \"Password123\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/auth/login",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register Trial",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Amey Kumar\",\r\n  \"email\": \"amey2@example.com\",    \r\n  \"mobile\": \"9876543212\",          \r\n  \"shopName\": \"Amey Electronics 2\", \r\n  \"shopType\": \"computer\", \r\n  \"message\": \"I want to try this software.\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/auth/register-trial",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register-trial"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Save FCM Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"token\": \"fcm_test_token_12345\"\r\n}\r\n\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/auth/save-token",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "save-token"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"superadmin@gmail.com\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/auth/forgot-password",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "forgot-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"token\": \"reset123\",\r\n  \"email\": \"superadmin@gmail.com\",\r\n  \"password\": \"NewPassword@123\",\r\n  \"password_confirmation\": \"NewPassword@123\"\r\n}\r\n ",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/auth/reset-password",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "reset-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registation",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Test Userr\",\r\n  \"mobile_number\": \"9999999702\",  \r\n  \"password\": \"password124\",\r\n  \"password_confirmation\": \"password124\"\r\n}\r\n\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/auth/register",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTksInR5cGUiOiJlbXBsb3llZSIsInN0YXR1cyI6ImFjdGl2ZSIsImNvbXBhbnlfdG9rZW4iOiI5NDVmMjg5Ni0xYjRmLTRkYzYtODQ4Ny01MThlOGVlMjE0MWMiLCJpYXQiOjE3ODMwNjQxNjMsImV4cCI6MTc4MzY2ODk2M30.0-0JyBMq8X-y7N5kwLxfLgNZCxbFAgKx8yUPn0SnI1o",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get All Customers",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"customers\": [\r\n    {\r\n      \"customer_id\": 1,\r\n      \"customer_name\": \"Rahul Deshmukh\",\r\n      \"customer_whatsapp_number\": \"9876543210\",\r\n      \"customer_address\": \"Kothrud, Pune\",\r\n      \"company_id\": 2,\r\n      \"created_at\": \"2026-06-24T10:45:00.000Z\",\r\n      \"updated_at\": \"2026-06-24T10:45:00.000Z\",\r\n      \"deleted_at\": null,\r\n      \"pending_tasks\": 2,\r\n      \"working_tasks\": 1,\r\n      \"completed_tasks\": 5,\r\n      \"dispatched_tasks\": 0\r\n    }\r\n  ],\r\n  \"pagination\": {\r\n    \"total\": 1,\r\n    \"page\": 1,\r\n    \"lastPage\": 1\r\n  }\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/customers",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "customers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"customer_name\": \"Rahull Deshmukh\",\r\n  \"customer_whatsapp_number\": \"9876543211\",\r\n  \"customer_address\": \"Kothrud, Pune\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/customers",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "customers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"customer_name\": \"Rahul Deshmukh Updated\",\r\n  \"customer_whatsapp_number\": \"9876543210\",\r\n  \"customer_address\": \"Kothrud, Pune\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/customers/4",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "customers",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Toggle Trash",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"message\": \"Customer moved to trash successfully.\"\r\n}\r\n\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/customers/4/toggle-trash",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "customers",
+                "4",
+                "toggle-trash"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Trashed Customers",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"customers\": [\r\n    {\r\n      \"customer_id\": 2,\r\n      \"customer_name\": \"Rahul Deshmukh\",\r\n      \"customer_whatsapp_number\": \"9876543210\",\r\n      \"customer_address\": \"Kothrud, Pune\",\r\n      \"company_id\": 6,\r\n      \"created_at\": \"2026-06-24T11:42:00.000Z\",\r\n      \"updated_at\": \"2026-06-24T12:05:00.000Z\",\r\n      \"deleted_at\": \"2026-06-24T12:05:00.000Z\",\r\n      \"pending_tasks\": 0,\r\n      \"working_tasks\": 0,\r\n      \"completed_tasks\": 0,\r\n      \"dispatched_tasks\": 0\r\n    }\r\n  ],\r\n  \"pagination\": {\r\n    \"total\": 1,\r\n    \"page\": 1,\r\n    \"lastPage\": 1\r\n  }\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/customers/trashed/list",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "customers",
+                "trashed",
+                "list"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Customer Repair History",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"customer\": {\r\n    \"customer_id\": 2,\r\n    \"customer_name\": \"Rahul Deshmukh\",\r\n    \"customer_whatsapp_number\": \"9876543210\",\r\n    \"customer_address\": \"Kothrud, Pune\",\r\n    \"company_id\": 6\r\n  },\r\n  \"repairs\": [], \r\n  \"statusCounts\": {\r\n    \"pending\": 0,\r\n    \"working\": 0,\r\n    \"completed\": 0,\r\n    \"dispatched\": 0\r\n  },\r\n  \"pagination\": {\r\n    \"total\": 0,\r\n    \"page\": 1,\r\n    \"lastPage\": 0\r\n  }\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/customers/4/toggle-trash",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "customers",
+                "4",
+                "toggle-trash"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Customer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/customers/4",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "customers",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTYsInR5cGUiOiJhZG1pbiIsInN0YXR1cyI6ImFjdGl2ZSIsImlhdCI6MTc4MzA1OTAzNCwiZXhwIjoxNzgzNjYzODM0fQ.cxUVQNjL515Cvlhp68DDlsYfrxcGA5bjM2bNHfsfqb0",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "Get All Employees",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"employees\": [\r\n    {\r\n      \"id\": 3,\r\n      \"name\": \"Amit Sharma\",\r\n      \"username\": \"amit_sharma\",\r\n      \"email\": \"amit@example.com\",\r\n      \"mobile_number\": \"9123456780\",\r\n      \"status\": \"active\",\r\n      \"type\": \"employee\",\r\n      \"company_id\": 6,\r\n      \"created_at\": \"2026-06-24T12:00:00.000Z\",\r\n      \"updated_at\": \"2026-06-24T12:00:00.000Z\",\r\n      \"pending_tasks\": 0,\r\n      \"working_tasks\": 0,\r\n      \"completed_tasks\": 0,\r\n      \"dispatched_tasks\": 0\r\n    }\r\n  ],\r\n  \"pagination\": {\r\n    \"total\": 1,\r\n    \"page\": 1,\r\n    \"lastPage\": 1\r\n  }\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/employees",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "employees"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Rahul Employee\",\r\n  \"username\": \"rahul_emp\",\r\n  \"email\": \"rahul.emp@example.com\",\r\n  \"password\": \"Password123\",\r\n  \"password_confirmation\": \"Password123\",\r\n  \"mobile_number\": \"9999999999\",\r\n  \"status\": \"active\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/employees",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "employees"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Show Single Employee / Edit Data",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"employee\": {\r\n    \"id\": 3,\r\n    \"name\": \"Amit Sharma\",\r\n    \"username\": \"amit_sharma\",\r\n    \"email\": \"amit@example.com\",\r\n    \"mobile_number\": \"9123456780\",\r\n    \"status\": \"active\",\r\n    \"type\": \"employee\",\r\n    \"company_id\": 6,\r\n    \"created_at\": \"2026-06-24T12:18:00.000Z\",\r\n    \"updated_at\": \"2026-06-24T12:18:00.000Z\"\r\n  }\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/employees/18",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "18"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Employee",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Amit Sharma Updated\",\r\n  \"mobile_number\": \"9123456785\",\r\n  \"status\": \"active\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/employees/18",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "18"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Toggle Trash / Status Deactive",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"message\": \"Employee deactivated successfully.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/employees/18/toggle-trash",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "18",
+                "toggle-trash"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Deactivated Employees",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/employees/trashed/list",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "trashed",
+                "list"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Employee Repair History",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"employee\": {\r\n    \"id\": 3,\r\n    \"name\": \"Amit Sharma Updated\",\r\n    \"type\": \"employee\"\r\n  },\r\n  \"repairs\": [], // कर्मचाऱ्याने केलेल्या दुरुस्ती कामांची यादी\r\n  \"statusCounts\": {\r\n    \"pending\": 0,\r\n    \"working\": 0,\r\n    \"completed\": 0,\r\n    \"dispatched\": 0\r\n  },\r\n  \"pagination\": {\r\n    \"total\": 0,\r\n    \"page\": 1,\r\n    \"lastPage\": 0\r\n  }\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/employees/18/history",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "18",
+                "history"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Employee",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/employees/18",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "18"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Create Employee Form Info",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/employees/create",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "employees",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTYsInR5cGUiOiJhZG1pbiIsInN0YXR1cyI6ImFjdGl2ZSIsImNvbXBhbnlfdG9rZW4iOiI5NDVmMjg5Ni0xYjRmLTRkYzYtODQ4Ny01MThlOGVlMjE0MWMiLCJpYXQiOjE3ODMwNTkwODksImV4cCI6MTc4MzY2Mzg4OX0.eALsE0ZywlNuxBYFtvbJgs6mBHZTzxQhyam02doTBL4",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Repairs",
+      "item": [
+        {
+          "name": "Get All Repairs",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"repairs\": [\r\n    {\r\n      \"repair_id\": 1,\r\n      \"repair_title\": \"Mobile Screen Change\",\r\n      \"repair_description\": \"iPhone 13 screen damaged\",\r\n      \"repair_price\": 5000,\r\n      \"repair_statuses\": \"pending\",\r\n      \"repair_start_date\": \"2026-06-24\",\r\n      \"repair_expected_date\": \"2026-06-25\",\r\n      \"repair_customer_id\": 2,\r\n      \"repair_assigned_to\": 13,\r\n      \"company_id\": 6,\r\n      \"Customer\": {\r\n        \"customer_id\": 2,\r\n        \"customer_name\": \"Rahul Deshmukh\"\r\n      },\r\n      \"assignedTo\": {\r\n        \"id\": 13,\r\n        \"name\": \"Amit Sharma\"\r\n      }\r\n    }\r\n  ],\r\n  \"pagination\": {\r\n    \"total\": 1,\r\n    \"page\": 1,\r\n    \"lastPage\": 1\r\n  }\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/repairs",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "repairs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Create Repair Form Info",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"employees\": [\r\n    { \"id\": 13, \"name\": \"Amit Sharma\" }\r\n  ],\r\n  \"customers\": [\r\n    { \"customer_id\": 2, \"customer_name\": \"Rahul Deshmukh\" }\r\n  ]\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/repairs/create",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "repairs",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Repair",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"repair_title\": \"Mobile Screen Change\",\r\n  \"repair_description\": \"iPhone 13 screen damage\",\r\n  \"repair_customer_id\": 2,\r\n  \"repair_price\": 5000,\r\n  \"repair_assigned_to\": 13,\r\n  \"repair_start_date\": \"2026-06-24\",\r\n  \"repair_expected_date\": \"2026-06-25\",\r\n  \"repair_statuses\": \"pending\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/repairs",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "repairs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Show Single Repair",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/repairs/show/3",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "repairs",
+                "show",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Edit Repair Datauest",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/repairs/3/edit",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "repairs",
+                "3",
+                "edit"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Repair",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"repair\": {\r\n    \"repair_id\": 12,\r\n    \"repair_title\": \"Mobile Screen & Battery Change\",\r\n    \"repair_price\": 6500,\r\n    \"repair_statuses\": \"working\"\r\n  },\r\n  \"message\": \"Repair updated successfully.\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/repairs/3",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "repairs",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Repair Status",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"status\": \"dispatched\",\r\n  \"dispatched_description\": \"Handed over to customer successfully.\",\r\n  \"repair_end_date\": \"2026-06-24\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/repairs/3/status",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "repairs",
+                "3",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Toggle Trash",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/repairs/3/toggle-trash",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "repairs",
+                "3",
+                "toggle-trash"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Trashed Repairs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/repairs/trashed/list",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "repairs",
+                "trashed",
+                "list"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTYsInR5cGUiOiJhZG1pbiIsInN0YXR1cyI6ImFjdGl2ZSIsImNvbXBhbnlfdG9rZW4iOiI5NDVmMjg5Ni0xYjRmLTRkYzYtODQ4Ny01MThlOGVlMjE0MWMiLCJpYXQiOjE3ODMwNTkwODksImV4cCI6MTc4MzY2Mzg4OX0.eALsE0ZywlNuxBYFtvbJgs6mBHZTzxQhyam02doTBL4",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Dashboard Module",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"totalRepairs\": 5,\r\n  \"pendingRepairs\": 2,\r\n  \"workingRepairs\": 1,\r\n  \"completedRepairs\": 2,\r\n  \"dispatchedRepairs\": 0,\r\n  \"recentRepairs\": [],\r\n  \"chartData\": {\r\n    \"labels\": [\"Jan\", \"Feb\", \"Mar\"],\r\n    \"datasets\": [10, 15, 20]\r\n  }\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/dashboard",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "dashboard"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTYsInR5cGUiOiJhZG1pbiIsInN0YXR1cyI6ImFjdGl2ZSIsImNvbXBhbnlfdG9rZW4iOiI5NDVmMjg5Ni0xYjRmLTRkYzYtODQ4Ny01MThlOGVlMjE0MWMiLCJpYXQiOjE3ODMwNTkwODksImV4cCI6MTc4MzY2Mzg4OX0.eALsE0ZywlNuxBYFtvbJgs6mBHZTzxQhyam02doTBL4",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Index",
+      "item": [
+        {
+          "name": "Public Receipt",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"repair\": {\r\n    \"repair_id\": 1,\r\n    \"repair_title\": \"Mobile Screen Change\",\r\n    \"repair_price\": 5000,\r\n    \"repair_statuses\": \"pending\",\r\n    \"Customer\": {\r\n      \"customer_name\": \"Rahul Deshmukh\"\r\n    }\r\n  }\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/public/receipt/5ml917k4jp6o8z0i",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "public",
+                "receipt",
+                "5ml917k4jp6o8z0i"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Authorized Receipt",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/receipt/2",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "receipt",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Settings Placeholder",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/settings",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "settings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Storage Link",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/create-storage-link",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "create-storage-link"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTYsInR5cGUiOiJhZG1pbiIsInN0YXR1cyI6ImFjdGl2ZSIsImNvbXBhbnlfdG9rZW4iOiI5NDVmMjg5Ni0xYjRmLTRkYzYtODQ4Ny01MThlOGVlMjE0MWMiLCJpYXQiOjE3ODMwNTkwODksImV4cCI6MTc4MzY2Mzg4OX0.eALsE0ZywlNuxBYFtvbJgs6mBHZTzxQhyam02doTBL4",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attendance",
+      "item": [
+        {
+          "name": "Check-In",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "selfie",
+                  "type": "file",
+                  "uuid": "0a1db356-02e0-47c4-bf8d-e5557323b94d",
+                  "src": "postman-cloud:///1f16fafd-de21-4fe0-98dc-3b85528dbc3a"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/attendance/check-in",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "attendance",
+                "check-in"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Check-Out",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "selfie",
+                  "type": "file",
+                  "uuid": "402a8c1a-796a-451d-a515-15f36757a0c0",
+                  "src": "postman-cloud:///1f16fafd-d96b-4f00-bfb4-da34b8cdea58"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/attendance/check-out",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "attendance",
+                "check-out"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Status",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"data\": {\r\n    \"id\": 1,\r\n    \"user_id\": 13,\r\n    \"date\": \"2026-06-24\",\r\n    \"check_in_time\": \"2026-06-24T14:30:00.000Z\",\r\n    \"check_out_time\": null,\r\n    \"status\": \"Present\"\r\n  }\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/attendance/status",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "attendance",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Live Attendance",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"data\": [\r\n    {\r\n      \"user\": { \"id\": 13, \"name\": \"Amit Sharma\" },\r\n      \"attendance\": {\r\n        \"check_in_time\": \"2026-06-24T14:30:00.000Z\",\r\n        \"check_out_time\": null,\r\n        \"status\": \"Present\"\r\n      }\r\n    },\r\n    {\r\n      \"user\": { \"id\": 14, \"name\": \"Amit Sharma Test\" },\r\n      \"attendance\": null // (हजेरी लावली नसेल तर Absent/null)\r\n    }\r\n  ]\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/attendance/live",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "attendance",
+                "live"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset Attendance",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"date\": \"2026-07-03\",\r\n  \"target\": \"check_in\" \r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/attendance/reset",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "attendance",
+                "reset"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTksInR5cGUiOiJlbXBsb3llZSIsInN0YXR1cyI6ImFjdGl2ZSIsImNvbXBhbnlfdG9rZW4iOiI5NDVmMjg5Ni0xYjRmLTRkYzYtODQ4Ny01MThlOGVlMjE0MWMiLCJpYXQiOjE3ODMwNjQxNjMsImV4cCI6MTc4MzY2ODk2M30.0-0JyBMq8X-y7N5kwLxfLgNZCxbFAgKx8yUPn0SnI1o",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Company",
+      "item": [
+        {
+          "name": "Activate Trial",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/company/trial/activate",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "company",
+                "trial",
+                "activate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"category\": \"Electronic\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/company/category",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "company",
+                "category"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTYsInR5cGUiOiJhZG1pbiIsInN0YXR1cyI6ImFjdGl2ZSIsImNvbXBhbnlfdG9rZW4iOiI5NDVmMjg5Ni0xYjRmLTRkYzYtODQ4Ny01MThlOGVlMjE0MWMiLCJpYXQiOjE3ODMwNTkwODksImV4cCI6MTc4MzY2Mzg4OX0.eALsE0ZywlNuxBYFtvbJgs6mBHZTzxQhyam02doTBL4",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leaves",
+      "item": [
+        {
+          "name": "Create Leave Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"start_date\": \"2026-07-03\",\r\n  \"end_date\": \"2026-07-04\",\r\n  \"leave_type\": \"Sick Leave\", \r\n  \"reason\": \"Not feeling well\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/leaves",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "leaves"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get My Requests",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/leaves/my",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "leaves",
+                "my"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Pending Requests",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/leaves/pending",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "leaves",
+                "pending"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Leave Status",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"status\": \"Approved\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/leaves/2/status",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "leaves",
+                "2",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTYsInR5cGUiOiJhZG1pbiIsInN0YXR1cyI6ImFjdGl2ZSIsImlhdCI6MTc4MzA1OTAzNCwiZXhwIjoxNzgzNjYzODM0fQ.cxUVQNjL515Cvlhp68DDlsYfrxcGA5bjM2bNHfsfqb0",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Get All Notifications",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/notifications",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "notifications"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fetch Unread Notifications",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/notifications/fetch",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "fetch"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mark Notification as Read",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/notifications/mark-as-read/10",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "mark-as-read",
+                "10"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mark All as Read",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/notifications/mark-all-as-read",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "mark-all-as-read"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Notification",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/notifications/10",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "10"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete All Notifications",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/notifications",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "notifications"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTYsInR5cGUiOiJhZG1pbiIsInN0YXR1cyI6ImFjdGl2ZSIsImNvbXBhbnlfdG9rZW4iOiI5NDVmMjg5Ni0xYjRmLTRkYzYtODQ4Ny01MThlOGVlMjE0MWMiLCJpYXQiOjE3ODMwNTkwODksImV4cCI6MTc4MzY2Mzg4OX0.eALsE0ZywlNuxBYFtvbJgs6mBHZTzxQhyam02doTBL4",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Plans",
+      "item": [
+        {
+          "name": "Get All Plans",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/plans",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "plans"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Check Pending Request",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/plans/pending",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "plans",
+                "pending"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Subscription History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/plans/history",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "plans",
+                "history"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Subscribe to a Plan",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "plan_id",
+                  "description": "text",
+                  "type": "text",
+                  "uuid": "716da34c-5b87-44eb-af5e-7be9c86da064",
+                  "value": "test"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/plans",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "plans"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTYsInR5cGUiOiJhZG1pbiIsInN0YXR1cyI6ImFjdGl2ZSIsImNvbXBhbnlfdG9rZW4iOiI5NDVmMjg5Ni0xYjRmLTRkYzYtODQ4Ny01MThlOGVlMjE0MWMiLCJpYXQiOjE3ODMwNTkwODksImV4cCI6MTc4MzY2Mzg4OX0.eALsE0ZywlNuxBYFtvbJgs6mBHZTzxQhyam02doTBL4",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Show Profile",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/profile",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Edit Profile Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/profile/edit",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "profile",
+                "edit"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Amit Shinde",
+                  "type": "text",
+                  "uuid": "3d6ba28c-f705-41a8-a4ec-49430830070d"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/profile/update",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "profile",
+                "update"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTYsInR5cGUiOiJhZG1pbiIsInN0YXR1cyI6ImFjdGl2ZSIsImNvbXBhbnlfdG9rZW4iOiI5NDVmMjg5Ni0xYjRmLTRkYzYtODQ4Ny01MThlOGVlMjE0MWMiLCJpYXQiOjE3ODMwNTkwODksImV4cCI6MTc4MzY2Mzg4OX0.eALsE0ZywlNuxBYFtvbJgs6mBHZTzxQhyam02doTBL4",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Top Performers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/reports/top-performers",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "reports",
+                "top-performers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Low Performers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/reports/low-performers",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "reports",
+                "low-performers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Financial Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/reports/financial",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "reports",
+                "financial"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/reports/audit-logs",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "reports",
+                "audit-logs"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTYsInR5cGUiOiJhZG1pbiIsInN0YXR1cyI6ImFjdGl2ZSIsImNvbXBhbnlfdG9rZW4iOiI5NDVmMjg5Ni0xYjRmLTRkYzYtODQ4Ny01MThlOGVlMjE0MWMiLCJpYXQiOjE3ODMwNTkwODksImV4cCI6MTc4MzY2Mzg4OX0.eALsE0ZywlNuxBYFtvbJgs6mBHZTzxQhyam02doTBL4",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Super Admin",
+      "item": [
+        {
+          "name": "Super Admin Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"superadmin@gmail.com\",\r\n  \"password\": \"password123\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/superadmin/login",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "superadmin",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Dashboard Stats",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/superadmin/dashboard-stats",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "superadmin",
+                "dashboard-stats"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Companies List",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/superadmin/companies",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "superadmin",
+                "companies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Company",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"RK Garage & Services\",\r\n  \"code\": \"RK-001\",\r\n  \"status\": \"Active\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/superadmin/companies",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "superadmin",
+                "companies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Company Status",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/superadmin/companies/1/status",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "superadmin",
+                "companies",
+                "1",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Subscription Requests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/superadmin/subscriptions",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "superadmin",
+                "subscriptions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Approve/Reject Subscription",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/superadmin/subscriptions/1/status",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "superadmin",
+                "subscriptions",
+                "1",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Broadcast Notification",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Maintenance Alert\",\r\n  \"message\": \"System will be down for 2 hours tonight.\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/superadmin/notifications",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "superadmin",
+                "notifications"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzgzMDY1MzYyLCJleHAiOjE3ODMxNTE3NjJ9.rTyGaWkUylJ2C3D9gTVcGl1Lzuutwm8yc06IQg_oEc8",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Backup",
+      "item": [
+        {
+          "name": "Download Database Backup",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/backup/download",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "backup",
+                "download"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Import Database Backup",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "uuid": "be308639-a5e8-419f-ac69-c5d1e095354d",
+                  "src": "/D:/Applaction/New folder/rk-sales-working-manage/node-api/backend/rk-repair (2).sql"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://repair.cloudregex.com/api/backup/import?file",
+              "protocol": "https",
+              "host": [
+                "repair",
+                "cloudregex",
+                "com"
+              ],
+              "path": [
+                "api",
+                "backup",
+                "import"
+              ],
+              "query": [
+                {
+                  "key": "file",
+                  "value": null
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTYsInR5cGUiOiJhZG1pbiIsInN0YXR1cyI6ImFjdGl2ZSIsImNvbXBhbnlfdG9rZW4iOiI5NDVmMjg5Ni0xYjRmLTRkYzYtODQ4Ny01MThlOGVlMjE0MWMiLCJpYXQiOjE3ODMwNTkwODksImV4cCI6MTc4MzY2Mzg4OX0.eALsE0ZywlNuxBYFtvbJgs6mBHZTzxQhyam02doTBL4",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

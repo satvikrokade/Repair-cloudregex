@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import '../core/theme.dart';
+import '../services/api_service.dart';
 
 class CustomersPage extends StatefulWidget {
   const CustomersPage({super.key});
@@ -10,16 +11,25 @@ class CustomersPage extends StatefulWidget {
 
 class _CustomersPageState extends State<CustomersPage> {
   final _search = TextEditingController();
-  final _customers = [
-    {'name': 'RANI', 'email': null, 'phone': '8899471083', 'pending': 44, 'done': 101},
-    {'name': 'Vivek Tanksale', 'email': null, 'phone': '8899891577', 'pending': 0, 'done': 2},
-    {'name': 'anu prasad', 'email': null, 'phone': '7769040445', 'pending': 0, 'done': 0},
-    {'name': 'SANTOSH', 'email': null, 'phone': '9209205283', 'pending': 0, 'done': 1},
-    {'name': 'BHOGE', 'email': null, 'phone': '9970618404', 'pending': 0, 'done': 1},
-    {'name': 'DIPAK K KALE', 'email': null, 'phone': '9960705007', 'pending': 0, 'done': 1},
-    {'name': 'SHREE ENTERPRISES', 'email': 'info@shree.com', 'phone': '9876543210', 'pending': 1, 'done': 2},
-    {'name': 'Randhir G', 'email': null, 'phone': '9876543211', 'pending': 0, 'done': 2},
-  ];
+  List<Map<String, dynamic>> _customers = [];
+  bool _isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCustomers();
+  }
+
+  Future<void> _loadCustomers() async {
+    setState(() => _isLoading = true);
+    try {
+      final list = await ApiService.getCustomers();
+      setState(() {
+        _customers = list;
+      });
+    } catch (_) {}
+    setState(() => _isLoading = false);
+  }
 
   void _snack(String msg) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(
     content: Text(msg),
@@ -28,6 +38,137 @@ class _CustomersPageState extends State<CustomersPage> {
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8), side: BorderSide(color: AppColors.border)),
     duration: const Duration(seconds: 2),
   ));
+
+  void _deleteCustomer(String phone, int index) async {
+    final success = await ApiService.deleteCustomer(phone);
+    if (success) {
+      setState(() {
+        _customers.removeAt(index);
+      });
+      _snack('Customer deleted successfully!');
+    } else {
+      _snack('Failed to delete customer');
+    }
+  }
+
+  void _showCustomerForm({Map<String, dynamic>? customer, int? index}) {
+    final nameCtrl = TextEditingController(text: customer?['name']?.toString() ?? '');
+    final emailCtrl = TextEditingController(text: customer?['email']?.toString() ?? '');
+    final phoneCtrl = TextEditingController(text: customer?['phone']?.toString() ?? '');
+    final pendingCtrl = TextEditingController(text: customer?['pending']?.toString() ?? '0');
+    final doneCtrl = TextEditingController(text: customer?['done']?.toString() ?? '0');
+
+    showDialog(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (context, setDialogState) {
+          return AlertDialog(
+            backgroundColor: AppColors.cardBackground,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(color: AppColors.border),
+            ),
+            title: Text(customer == null ? 'Add Customer' : 'Edit Customer',
+                style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.bold)),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextField(
+                    controller: nameCtrl,
+                    style: TextStyle(color: AppColors.textPrimary),
+                    decoration: InputDecoration(
+                        labelText: 'Name',
+                        labelStyle: TextStyle(color: AppColors.textSecondary)),
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: emailCtrl,
+                    style: TextStyle(color: AppColors.textPrimary),
+                    decoration: InputDecoration(
+                        labelText: 'Email',
+                        labelStyle: TextStyle(color: AppColors.textSecondary)),
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: phoneCtrl,
+                    style: TextStyle(color: AppColors.textPrimary),
+                    enabled: customer == null,
+                    decoration: InputDecoration(
+                        labelText: 'Phone',
+                        labelStyle: TextStyle(color: AppColors.textSecondary)),
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: pendingCtrl,
+                    keyboardType: TextInputType.number,
+                    style: TextStyle(color: AppColors.textPrimary),
+                    decoration: InputDecoration(
+                        labelText: 'Pending Repairs',
+                        labelStyle: TextStyle(color: AppColors.textSecondary)),
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: doneCtrl,
+                    keyboardType: TextInputType.number,
+                    style: TextStyle(color: AppColors.textPrimary),
+                    decoration: InputDecoration(
+                        labelText: 'Completed Repairs',
+                        labelStyle: TextStyle(color: AppColors.textSecondary)),
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: Text('Cancel', style: TextStyle(color: AppColors.textSecondary)),
+              ),
+              ElevatedButton(
+                onPressed: () async {
+                  if (nameCtrl.text.isEmpty || phoneCtrl.text.isEmpty) {
+                    _snack('Name and Phone are required');
+                    return;
+                  }
+                  final Map<String, dynamic> cMap = {
+                    'name': nameCtrl.text,
+                    'email': emailCtrl.text.isEmpty ? null : emailCtrl.text,
+                    'phone': phoneCtrl.text,
+                    'pending': int.tryParse(pendingCtrl.text) ?? 0,
+                    'done': int.tryParse(doneCtrl.text) ?? 0,
+                  };
+
+                  if (customer == null) {
+                    final created = await ApiService.createCustomer(cMap);
+                    if (created != null) {
+                      setState(() {
+                        _customers.add(created);
+                      });
+                      _snack('Customer added successfully!');
+                    } else {
+                      _snack('Failed to add customer');
+                    }
+                  } else if (index != null) {
+                    final updated = await ApiService.updateCustomer(customer['phone'], cMap);
+                    if (updated != null) {
+                      setState(() {
+                        _customers[index] = updated;
+                      });
+                      _snack('Customer updated successfully!');
+                    } else {
+                      _snack('Failed to update customer');
+                    }
+                  }
+                  Navigator.pop(ctx);
+                },
+                child: Text(customer == null ? 'Add' : 'Save'),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
 
   @override
   void dispose() {
@@ -97,7 +238,7 @@ class _CustomersPageState extends State<CustomersPage> {
                             // Add Customer Button
                             Expanded(
                               child: GestureDetector(
-                                onTap: () => _snack('Add Customer clicked'),
+                                onTap: () => _showCustomerForm(),
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(vertical: 10),
                                   decoration: BoxDecoration(
@@ -164,7 +305,7 @@ class _CustomersPageState extends State<CustomersPage> {
                             const SizedBox(width: 10),
                             // Add Customer Button
                             GestureDetector(
-                              onTap: () => _snack('Add Customer clicked'),
+                              onTap: () => _showCustomerForm(),
                               child: Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                                 decoration: BoxDecoration(
@@ -289,6 +430,68 @@ class _CustomersPageState extends State<CustomersPage> {
                                             ),
                                           ],
                                         ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          GestureDetector(
+                                            onTap: () => _showCustomerForm(customer: c, index: i),
+                                            child: Container(
+                                              width: 24,
+                                              height: 24,
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                border: Border.all(color: AppColors.border),
+                                              ),
+                                              alignment: Alignment.center,
+                                              child: Icon(LucideIcons.pencil, size: 11, color: AppColors.textSecondary),
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          GestureDetector(
+                                            onTap: () {
+                                              showDialog(
+                                                context: context,
+                                                builder: (ctx) => AlertDialog(
+                                                  backgroundColor: AppColors.cardBackground,
+                                                  shape: RoundedRectangleBorder(
+                                                    borderRadius: BorderRadius.circular(12),
+                                                    side: BorderSide(color: AppColors.border),
+                                                  ),
+                                                  title: Text('Delete Customer',
+                                                      style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.bold)),
+                                                  content: Text('Are you sure you want to delete ${c['name']}?',
+                                                      style: TextStyle(color: AppColors.textSecondary)),
+                                                  actions: [
+                                                    TextButton(
+                                                      onPressed: () => Navigator.pop(ctx),
+                                                      child: Text('Cancel', style: TextStyle(color: AppColors.textSecondary)),
+                                                    ),
+                                                    ElevatedButton(
+                                                      onPressed: () {
+                                                        Navigator.pop(ctx);
+                                                        _deleteCustomer(c['phone'].toString(), i);
+                                                      },
+                                                      style: ElevatedButton.styleFrom(backgroundColor: AppColors.red),
+                                                      child: const Text('Delete'),
+                                                    ),
+                                                  ],
+                                                ),
+                                              );
+                                            },
+                                            child: Container(
+                                              width: 24,
+                                              height: 24,
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                border: Border.all(color: AppColors.border),
+                                              ),
+                                              alignment: Alignment.center,
+                                              child: Icon(LucideIcons.trash2, size: 11, color: AppColors.red),
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ],
                                   ),

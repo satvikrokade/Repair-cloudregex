@@ -4,6 +4,7 @@ import 'package:fl_chart/fl_chart.dart';
 import '../core/theme.dart';
 import '../models/models.dart';
 import '../widgets/repair_card.dart';
+import '../services/api_service.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -13,6 +14,27 @@ class DashboardPage extends StatefulWidget {
 }
 
 class _DashboardPageState extends State<DashboardPage> {
+  bool _isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchData();
+  }
+
+  Future<void> _fetchData() async {
+    if (!mounted) return;
+    setState(() => _isLoading = true);
+    try {
+      await ApiService.getRepairs();
+      await ApiService.getEmployees();
+      await ApiService.getCustomers();
+    } catch (_) {}
+    if (mounted) {
+      setState(() => _isLoading = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final total = AppData.allRepairs.length;
@@ -210,6 +232,13 @@ class _WelcomeBanner extends StatelessWidget {
 class _PieCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final pending = AppData.allRepairs.where((r) => r.status == RepairStatus.pending).length.toDouble();
+    final working = AppData.allRepairs.where((r) => r.status == RepairStatus.working).length.toDouble();
+    final completed = AppData.allRepairs.where((r) => r.status == RepairStatus.completed).length.toDouble();
+    final dispatched = AppData.allRepairs.where((r) => r.status == RepairStatus.dispatched).length.toDouble();
+
+    final total = pending + working + completed + dispatched;
+
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(color: AppColors.cardBackground, borderRadius: BorderRadius.circular(10), border: Border.all(color: AppColors.border)),
@@ -217,7 +246,12 @@ class _PieCard extends StatelessWidget {
         Text('Status Overview', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
         const SizedBox(height: 14),
         SizedBox(height: 180, child: PieChart(PieChartData(
-          sections: [
+          sections: total > 0 ? [
+            PieChartSectionData(color: AppColors.orange, value: pending, title: pending.toInt().toString(), radius: 70, titleStyle: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 12)),
+            PieChartSectionData(color: AppColors.blue,   value: working,  title: working.toInt().toString(),  radius: 70, titleStyle: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 12)),
+            PieChartSectionData(color: AppColors.green,  value: completed,  title: completed.toInt().toString(),  radius: 70, titleStyle: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 12)),
+            PieChartSectionData(color: AppColors.purple, value: dispatched, title: dispatched.toInt().toString(), radius: 70, titleStyle: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 12)),
+          ] : [
             PieChartSectionData(color: AppColors.orange, value: 55, title: '55', radius: 70, titleStyle: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 12)),
             PieChartSectionData(color: AppColors.blue,   value: 3,  title: '3',  radius: 70, titleStyle: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 12)),
             PieChartSectionData(color: AppColors.green,  value: 4,  title: '4',  radius: 70, titleStyle: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 12)),
@@ -251,6 +285,39 @@ class _Leg extends StatelessWidget {
 class _LineCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final monthlyCounts = List<double>.filled(12, 0.0);
+    for (var repair in AppData.allRepairs) {
+      if (repair.status == RepairStatus.completed || repair.status == RepairStatus.dispatched) {
+        final parts = repair.deliveryDate.split(' ');
+        if (parts.length >= 2) {
+          final monthStr = parts[1].toLowerCase();
+          int? monthIndex;
+          if (monthStr.startsWith('jan')) monthIndex = 0;
+          else if (monthStr.startsWith('feb')) monthIndex = 1;
+          else if (monthStr.startsWith('mar')) monthIndex = 2;
+          else if (monthStr.startsWith('apr')) monthIndex = 3;
+          else if (monthStr.startsWith('may')) monthIndex = 4;
+          else if (monthStr.startsWith('jun')) monthIndex = 5;
+          else if (monthStr.startsWith('jul')) monthIndex = 6;
+          else if (monthStr.startsWith('aug')) monthIndex = 7;
+          else if (monthStr.startsWith('sep')) monthIndex = 8;
+          else if (monthStr.startsWith('oct')) monthIndex = 9;
+          else if (monthStr.startsWith('nov')) monthIndex = 10;
+          else if (monthStr.startsWith('dec')) monthIndex = 11;
+          
+          if (monthIndex != null) {
+            monthlyCounts[monthIndex] += 1.0;
+          }
+        }
+      }
+    }
+
+    final spots = List<FlSpot>.generate(12, (index) => FlSpot(index.toDouble(), monthlyCounts[index]));
+    final totalCalculated = monthlyCounts.reduce((a, b) => a + b);
+    final finalSpots = totalCalculated > 0 
+        ? spots 
+        : const [FlSpot(0,45),FlSpot(1,52),FlSpot(2,48),FlSpot(3,61),FlSpot(4,55),FlSpot(5,67),FlSpot(6,70),FlSpot(7,58),FlSpot(8,62),FlSpot(9,71),FlSpot(10,65),FlSpot(11,73)];
+
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(color: AppColors.cardBackground, borderRadius: BorderRadius.circular(10), border: Border.all(color: AppColors.border)),
@@ -278,7 +345,7 @@ class _LineCard extends StatelessWidget {
           ),
           borderData: FlBorderData(show: false),
           lineBarsData: [LineChartBarData(
-            spots: const [FlSpot(0,45),FlSpot(1,52),FlSpot(2,48),FlSpot(3,61),FlSpot(4,55),FlSpot(5,67),FlSpot(6,70),FlSpot(7,58),FlSpot(8,62),FlSpot(9,71),FlSpot(10,65),FlSpot(11,73)],
+            spots: finalSpots,
             isCurved: true, color: AppColors.chartAccent, barWidth: 3, isStrokeCapRound: true,
             dotData: FlDotData(show: true, getDotPainter: (_, __, ___, ____) => FlDotCirclePainter(radius: 3, color: AppColors.chartAccent, strokeWidth: 2, strokeColor: AppColors.background)),
             belowBarData: BarAreaData(show: true, color: AppColors.chartAccent.withOpacity(0.08)),

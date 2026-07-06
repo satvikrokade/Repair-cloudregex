@@ -3,6 +3,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:image_picker/image_picker.dart';
 import '../core/theme.dart';
 import '../models/models.dart';
+import '../services/api_service.dart';
 
 class AttendLeavesPage extends StatefulWidget {
   const AttendLeavesPage({super.key});
@@ -15,33 +16,44 @@ class _AttendLeavesPageState extends State<AttendLeavesPage> {
   int _selectedTab = 0; // 0 for Live Tracker, 1 for Leave Approvals
   DateTime _selectedDate = DateTime(2026, 6, 23);
 
-  late List<Map<String, dynamic>> _attendance;
+  List<Map<String, dynamic>> _attendance = [];
 
   @override
   void initState() {
     super.initState();
-    // Build the attendance list from the shared employee store so newly-added
-    // employees appear here automatically.
-    _attendance = AppStore.employees.map((e) {
-      return {
-        'name': e.name,
-        'username': '@${e.name.toLowerCase().replaceAll(' ', '')}',
-        'checkIn': '--:--',
-        'checkOut': '--:--',
-        'status': 'Absent',
-        'hours': '0h',
-        'checkInImage': null,
-        'checkOutImage': null,
-        'checkInGps': 'GPS N/A',
-        'checkOutGps': 'GPS N/A',
-      };
-    }).toList();
+    _loadEmployeesAndAttendance();
+  }
 
-    // Override with known present statuses for existing staff
-    _setStatus('Amit',          checkIn: '09:05 AM', checkOut: '06:15 PM', status: 'Present', hours: '9.1h');
-    _setStatus('ASHWINI MADAM', checkIn: '09:30 AM', checkOut: '06:00 PM', status: 'Late',    hours: '8.5h');
-    _setStatus('AMAN',          checkIn: '08:55 AM', checkOut: '06:05 PM', status: 'Present', hours: '9.1h');
-    _setStatus('Suhas Pandhare',checkIn: '09:12 AM', checkOut: '06:02 PM', status: 'Present', hours: '8.8h');
+  void _loadEmployeesAndAttendance() async {
+    try {
+      if (AppStore.employees.isEmpty) {
+        await ApiService.getEmployees();
+      }
+    } catch (_) {}
+    if (mounted) {
+      setState(() {
+        _attendance = AppStore.employees.map((e) {
+          return {
+            'name': e.name,
+            'username': '@${e.name.toLowerCase().replaceAll(' ', '')}',
+            'checkIn': '--:--',
+            'checkOut': '--:--',
+            'status': 'Absent',
+            'hours': '0h',
+            'checkInImage': null,
+            'checkOutImage': null,
+            'checkInGps': 'GPS N/A',
+            'checkOutGps': 'GPS N/A',
+          };
+        }).toList();
+
+        // Override with known present statuses for existing staff
+        _setStatus('Amit',          checkIn: '09:05 AM', checkOut: '06:15 PM', status: 'Present', hours: '9.1h');
+        _setStatus('ASHWINI MADAM', checkIn: '09:30 AM', checkOut: '06:00 PM', status: 'Late',    hours: '8.5h');
+        _setStatus('AMAN',          checkIn: '08:55 AM', checkOut: '06:05 PM', status: 'Present', hours: '9.1h');
+        _setStatus('Suhas Pandhare',checkIn: '09:12 AM', checkOut: '06:02 PM', status: 'Present', hours: '8.8h');
+      });
+    }
   }
 
   void _setStatus(String name, {required String checkIn, required String checkOut, required String status, required String hours}) {

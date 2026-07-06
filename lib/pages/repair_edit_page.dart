@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import '../core/theme.dart';
 import '../models/models.dart';
+import '../services/api_service.dart';
 
 class RepairEditPage extends StatefulWidget {
   final Repair repair;
@@ -101,34 +102,62 @@ class _RepairEditPageState extends State<RepairEditPage> {
     }
   }
 
-  void _save() {
-    // Update the Repair in-memory fields
-    widget.repair.status = _labelToStatus(_statusStr);
-    widget.repair.issue = _titleCtrl.text;
-    widget.repair.customer = _customer;
-    widget.repair.amount = double.tryParse(_priceCtrl.text) ?? 0.0;
-    widget.repair.assignedTo = _assignedTo;
-    widget.repair.entryDate = _entryDate;
-    widget.repair.deliveryDate = _deliveryDate;
-    widget.repair.expected = _expectedDate;
-    widget.repair.bikeVehicleNo = _vehicleCtrl.text.trim().isEmpty ? null : _vehicleCtrl.text.trim();
-    widget.repair.fuelType = _fuelType;
-
-    // Log this action to the shared audit log
-    AppStore.addLog(
-      action: 'REPAIR_UPDATE',
-      details: "Updated repair #${widget.repair.id} — '${widget.repair.issue}' assigned to ${widget.repair.assignedTo}.",
+  Future<void> _save() async {
+    // Update the Repair fields via API
+    final updatedRepair = Repair(
+      id: widget.repair.id,
+      customer: _customer,
+      issue: _titleCtrl.text,
+      amount: double.tryParse(_priceCtrl.text) ?? 0.0,
+      status: _labelToStatus(_statusStr),
+      assignedTo: _assignedTo,
+      entryDate: _entryDate,
+      expected: _expectedDate,
+      deliveryDate: _deliveryDate,
+      progress: widget.repair.progress,
+      bikeVehicleNo: _vehicleCtrl.text.trim().isEmpty ? null : _vehicleCtrl.text.trim(),
+      fuelType: _fuelType,
     );
 
-    widget.onUpdate?.call();
-    Navigator.pop(context);
+    final result = await ApiService.updateRepair(updatedRepair);
+    if (result != null) {
+      widget.repair.status = result.status;
+      widget.repair.issue = result.issue;
+      widget.repair.customer = result.customer;
+      widget.repair.amount = result.amount;
+      widget.repair.assignedTo = result.assignedTo;
+      widget.repair.entryDate = result.entryDate;
+      widget.repair.deliveryDate = result.deliveryDate;
+      widget.repair.expected = result.expected;
+      widget.repair.bikeVehicleNo = result.bikeVehicleNo;
+      widget.repair.fuelType = result.fuelType;
 
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: const Text('Repair updated successfully!'),
-      behavior: SnackBarBehavior.floating,
-      backgroundColor: AppColors.cardBackground,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8), side: BorderSide(color: AppColors.border)),
-    ));
+      // Log this action to the shared audit log
+      AppStore.addLog(
+        action: 'REPAIR_UPDATE',
+        details: "Updated repair #${widget.repair.id} — '${widget.repair.issue}' assigned to ${widget.repair.assignedTo}.",
+      );
+
+      widget.onUpdate?.call();
+      if (mounted) {
+        Navigator.pop(context);
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: const Text('Repair updated successfully!'),
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: AppColors.cardBackground,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8), side: BorderSide(color: AppColors.border)),
+        ));
+      }
+    } else {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: const Text('Failed to update repair'),
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: AppColors.cardBackground,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8), side: BorderSide(color: AppColors.border)),
+        ));
+      }
+    }
   }
 
   @override
